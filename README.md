@@ -2,8 +2,7 @@
 
 Herramienta web para valuar bonos a partir de su flujo de fondos: precio limpio y sucio, TIR, intereses corridos, valor técnico, paridad, duration, convexidad y sensibilidad del precio a la tasa. Soporta amortizaciones parciales, cupones step-up y tres convenciones de días.
 
-**Demo:** https://fedelengyel.github.io/calculadora-bonos/  
-También publicada en [desvioestandar.com](https://desvioestandar.com/herramientas/calculadora-bonos/).
+**Demo:** https://fedelengyel.github.io/calculadora-bonos/
 
 ![Resultados de la calculadora](docs/resultados.png)
 
