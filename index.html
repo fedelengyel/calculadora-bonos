@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de bonos: precio, TIR, duration y convexidad</title>
+  <meta name="description" content="Calculadora de bonos: precio limpio y sucio, TIR, intereses corridos, paridad, duration, convexidad, flujos y sensibilidad de tasas. Soporta amortizaciones y cupones step-up.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Herramienta interactiva · renta fija</p>
+      <h1>Calculadora de bonos</h1>
+      <p>Precio limpio y sucio, TIR, intereses corridos, valor técnico, paridad, duration, convexidad y sensibilidad de precio a partir del flujo de fondos. Soporta amortizaciones parciales y cupones step-up.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="bondCalculatorForm" class="panel">
+      <h2>Datos del bono</h2>
+      <div class="grid three">
+        <label>Valor nominal (base de precio)
+          <input id="faceValue" type="number" step="0.01" min="0">
+        </label>
+        <label>Tasa cupón anual (%)
+          <input id="couponRate" type="number" step="0.01">
+        </label>
+        <label>Pagos por año
+          <input id="frequency" type="number" step="1" min="1">
+        </label>
+        <label>Fecha de liquidación
+          <input id="settlementDate" type="date">
+        </label>
+        <label>Convención de días
+          <select id="dayCount">
+            <option value="ACT/365">ACT/365</option>
+            <option value="ACT/360">ACT/360</option>
+            <option value="30/360">30/360</option>
+          </select>
+        </label>
+        <label>Valor nominal comprado
+          <input id="nominalAmount" type="number" step="0.01" min="0">
+        </label>
+      </div>
+
+      <h3>Precio o rendimiento</h3>
+      <p class="hint">Completá uno. Si cargás precio sucio se usa ese; si no, precio limpio; si no, la TIR. Los precios se expresan cada valor nominal indicado arriba.</p>
+      <div class="grid three">
+        <label>TIR efectiva anual (%)
+          <input id="ytm" type="number" step="0.0001">
+        </label>
+        <label>Precio limpio
+          <input id="cleanPrice" type="number" step="0.01" placeholder="Opcional">
+        </label>
+        <label>Precio sucio
+          <input id="dirtyPrice" type="number" step="0.01" placeholder="Opcional">
+        </label>
+      </div>
+
+      <div class="subsection-head">
+        <h3>Flujo de fondos</h3>
+        <button type="button" id="addScheduleRow" class="btn btn-light">Agregar fila</button>
+      </div>
+      <p class="hint">Residual: proporción del nominal vigente durante el período (sobre ella se calcula el cupón). Amortización: proporción del nominal original que se paga en esa fecha. Cupón vacío = tasa general; cargá otro valor para bonos step-up.</p>
+      <div class="schedule-head"><span>Fecha</span><span>Residual</span><span>Amortización</span><span>Cupón (%)</span><span></span></div>
+      <div id="scheduleRows"></div>
+
+      <h3>Liquidez (opcional)</h3>
+      <div class="grid three">
+        <label>Volumen
+          <input id="volume" type="number" step="1" placeholder="Opcional">
+        </label>
+        <label>Precio comprador (bid)
+          <input id="bidPrice" type="number" step="0.01" placeholder="Opcional">
+        </label>
+        <label>Precio vendedor (ask)
+          <input id="askPrice" type="number" step="0.01" placeholder="Opcional">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Calcular</button>
+        <button type="button" id="loadExample" class="btn btn-light">Cargar ejemplo</button>
+      </div>
+      <p id="calculatorError" class="error" role="alert"></p>
+    </form>
+
+    <section id="resultsPanel" class="panel" hidden>
+      <h2>Métricas principales</h2>
+      <div id="bondResults" class="cards"></div>
+      <h3>Flujo de fondos descontado</h3>
+      <div id="flowResults"></div>
+      <h3>Sensibilidad del precio a la tasa</h3>
+      <div id="sensitivityResults"></div>
+      <h3>Liquidez</h3>
+      <div id="liquidityResults" class="cards"></div>
+    </section>
+
+    <p class="note">Herramienta educativa. No reemplaza la lectura del prospecto del bono ni constituye una recomendación de inversión.</p>
+  </main>
+
+  <footer class="container footer">
+    Federico Lengyel · <a href="https://github.com/fedelengyel">GitHub</a> · <a href="https://desvioestandar.com">desvioestandar.com</a>
+  </footer>
+
+  <script src="js/bond-math.js"></script>
+  <script src="js/bond-calculator.js"></script>
+</body>
+</html>

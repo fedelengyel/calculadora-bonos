@@ -1,0 +1,10 @@
+{
+  "name": "calculadora-bonos",
+  "version": "1.0.0",
+  "description": "Calculadora de bonos: precio limpio y sucio, TIR, intereses corridos, paridad, duration, convexidad y sensibilidad.",
+  "license": "MIT",
+  "author": "Federico Lengyel",
+  "scripts": {
+    "test": "node --test"
+  }
+}
